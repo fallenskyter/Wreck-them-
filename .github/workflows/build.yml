@@ -25,15 +25,15 @@ jobs:
           python -m pip install -r requirements.txt pyinstaller
 
       - name: Build exe
-        run: python -m PyInstaller --noconsole --onefile --name Databend --collect-all imageio_ffmpeg databend_app.py
+        run: python -m PyInstaller --noconsole --onefile --name WreckThem --collect-all imageio_ffmpeg wreck_them.py
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Databend-windows
-          path: dist/Databend.exe
+          name: WreckThem-windows
+          path: dist/WreckThem.exe
 
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/Databend.exe
+          files: dist/WreckThem.exe
